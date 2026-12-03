@@ -1,6 +1,6 @@
 # Retail Order & Delivery Analysis
 
-An independent analysis of synthetic beverage retail orders, inspired by a B2B order-to-delivery workflow. This is not AB InBev data and the project has no company affiliation. The simulated data intentionally adds delays to some East-region orders to create a pattern for testing.
+An independent analysis of synthetic beverage retail orders, inspired by a B2B order-to-delivery workflow. The simulated data intentionally adds delays to some East-region orders to create a pattern for testing.
 
 ## Business question
 Where are late deliveries concentrated, and which region–product combinations should an operations team investigate first?
