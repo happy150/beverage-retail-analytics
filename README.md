@@ -2,7 +2,7 @@
 
 A portfolio project exploring order value and delivery performance across a fictional beverage retail network. It combines SQL analytics, Python APIs, a local web dashboard and a Power BI report.
 
-**Scope:** Independent project using synthetic data; not affiliated with AB InBev or BEES. The data generator deliberately adds delays to some East orders to create an analysis pattern. This is a learning prototype, not a production system. The starter application and data were created with AI assistance.
+**Scope:** Independent project using synthetic data; The data generator deliberately adds delays to some East orders to create an analysis pattern. This is a learning prototype, not a production system. The data were created with AI assistance.
 
 ## Business question
 Which regions and product groups have higher late-delivery rates, and where should an operations team investigate individual order journeys?
@@ -30,7 +30,6 @@ BUSINESS_INSIGHTS.md            # Findings and limitations
 data/                           # Fictional CSVs and SQLite database
 sql/                            # SQL queries
 web/                            # Dashboard HTML, CSS and JavaScript
-docs/                           # Learning and Power BI guides
 tests/                          # Functional API checks
 ```
 
