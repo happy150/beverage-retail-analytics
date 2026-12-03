@@ -1,9 +1,6 @@
-# Learn this project: from business problem to API and insights
-
-This is an AI-assisted starter prototype. Run it, read the code, change a feature and explain it in your own words. Add only work you understand and have actually completed to your resume. All business data is fictional.
 
 ## 1. The business question
-A fictional beverage distributor wants to understand sales and late deliveries to retailers. A business user wants to identify regions and orders that deserve a closer look. The project is inspired by a broad B2B ordering problem; it is not an AB InBev product or data source.
+A fictional beverage distributor wants to understand sales and late deliveries to retailers. A business user wants to identify regions and orders that deserve a closer look. The project is inspired by a broad B2B ordering problem;
 
 ## 2. Four building blocks
 - **Data:** `data/orders.csv`, `retailers.csv`, `order_events.csv`; the same information is stored in `data/retail_ops.db` (SQLite). `generate_data.py` generates reproducible fictional data; do not run it if you want to keep manual changes, because it overwrites the data.
@@ -44,20 +41,3 @@ The API checks orphan orders/events, missing dates, nonpositive quantities/price
 - Parameterized SQL keeps user input separate from SQL syntax; the API validates regions too.
 Open `sql/analysis.sql` and try tracing query 1 and query 3.
 
-## 8. Make it genuinely yours
-1. Test the region filter and an order's event history. Note which KPI changes.
-2. Build a Power BI report using `POWER_BI_GUIDE.md`; save the .pbix only after verifying it against the app.
-3. Make one modification yourself: change the dashboard title, add a visual in Power BI, or add a SQL query counting late orders by product. Explain your work and check results.
-4. Add your own screenshot and a short, honest explanation in the README. Clearly state what is synthetic and what you personally changed.
-5. Only then upload to GitHub and choose truthful resume wording. Do not claim an official connection, real production work, Anaplan/Celonis/Azure usage or ML work that isn't present.
-
-## 9. Common interview questions
-**Why build an API?** It provides a defined interface that other clients can call for order data; the page uses JSON from the API.
-
-**How is the data filtered safely?** A region is checked against allowed values and passed as a parameter in SQL rather than concatenated into the SQL command.
-
-**Why can the late percentage mislead?** It's based only on completed fictional orders and an assumed 72-hour target; it excludes open/cancelled orders.
-
-**What would you improve for production?** Access control, a real data pipeline, validation, monitoring, security review, database migrations and tests; none of these are claimed as complete.
-
-**Is this process mining?** It is basic event-log stage analysis using timestamps, inspired by process analysis. It is not Celonis and does not include process discovery or conformance checking.
