@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Operations | Performance Overview</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#192538;background:#f4f6fa;line-height:1.45}*{box-sizing:border-box}body{margin:0}.masthead{background:#15283d;color:#fff;padding:25px 5% 29px}.mast-inner,main{max-width:1240px;margin:auto}.eyebrow{text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8bd7c6}.masthead h1{font-size:clamp(26px,3vw,36px);margin:6px 0 4px;letter-spacing:-.035em}.masthead p{margin:0;color:#c1cddd;font-size:14px}main{padding:24px 5% 35px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.context{font-size:13px;color:#637287}.context strong{display:block;color:#1c2e43;font-size:15px}.filter{font-size:13px;font-weight:600;color:#506079}select{margin-left:10px;border:1px solid #d1dbe5;background:white;border-radius:8px;padding:10px 34px 10px 12px;color:#273b50;font:inherit}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:20px;box-shadow:0 4px 15px #1a304908}.card small{display:block;color:#718197;font-size:12px}.card strong{display:block;color:#19283b;font-size:27px;letter-spacing:-.03em;margin:8px 0 3px}.card span{color:#7f8b9d;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.panel h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}.panel p{font-size:12px;color:#768498;margin:0 0 14px}.panel-head{display:flex;justify-content:space-between;gap:10px}.badge{align-self:flex-start;background:#e9f6f2;color:#0d7a64;border-radius:30px;font-size:11px;font-weight:700;padding:4px 9px;white-space:nowrap}table{border-collapse:collapse;width:100%;font-size:13px}th{font-size:11px;color:#8290a2;text-transform:uppercase;letter-spacing:.04em}td,th{text-align:left;padding:10px 2px;border-bottom:1px solid #eef2f6}td:not(:first-child),th:not(:first-child){text-align:right}tbody tr:last-child td{border-bottom:0}.barrow{display:grid;grid-template-columns:120px 1fr 72px;gap:10px;align-items:center;margin:15px 0;font-size:13px}.bar{height:8px;background:#edf2f5;border-radius:12px}.fill{background:#1d9a82;height:100%;border-radius:12px}.value{text-align:right;color:#46596f;font-variant-numeric:tabular-nums}.insights{list-style:none;padding:0;margin:5px 0 0}.insights li{border-top:1px solid #eef2f6;padding:12px 0;color:#4b5b70;font-size:13px}.insights li:first-child{border-top:0;padding-top:3px}.insights strong{display:block;color:#1d3148;font-size:13px;margin-bottom:4px}.insights .action{color:#0f7865}.wide{grid-column:1 / -1}.quality{color:#537080;font-size:12px;margin-top:12px}.order-link{color:#087b69;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}.events{margin:14px 0 0;padding:12px;background:#f3f7f8;border-radius:8px;font-size:13px;color:#41536a}.events strong{color:#192f43}.scroll-table{overflow-x:auto}.footer{display:flex;justify-content:space-between;gap:20px;margin-top:20px;color:#78879a;font-size:11px}.footer p{max-width:850px;margin:0}#error{color:#a62a2a;font-size:13px}@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.footer{flex-direction:column}}@media(max-width:480px){.cards{grid-template-columns:1fr 1fr}.card{padding:14px}.card strong{font-size:21px}.toolbar{align-items:flex-start;flex-direction:column}.barrow{grid-template-columns:105px 1fr 65px}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-inner"><div class="eyebrow">Retail operations / performance</div><h1>Order & Delivery Intelligence</h1><p>Tracking order value, delivery reliability and process performance</p></div></header>
+<main>
+  <div class="toolbar"><div class="context"><strong id="scope">All regions</strong>Completed orders · January–June 2026</div><label class="filter" for="region">Region<select id="region"><option value="">All regions</option><option>North</option><option>South</option><option>East</option><option>West</option></select></label></div>
+  <div id="error" role="alert"></div>
+  <div class="cards"><div class="card"><small>Delivered orders</small><strong id="orders">—</strong><span>Completed in selected scope</span></div><div class="card"><small>Order value</small><strong id="revenue">—</strong><span>Before taxes and discounts</span></div><div class="card"><small>Late deliveries</small><strong id="late">—</strong><span>Delivered after 72-hour due time</span></div><div class="card"><small>Average delivery time</small><strong id="time">—</strong><span>From order placement</span></div></div>
+  <div class="grid">
+    <section class="panel"><div class="panel-head"><div><h2>Regional performance</h2><p>Order value and delivery reliability by region.</p></div></div><table><thead><tr><th>Region</th><th>Orders</th><th>Value</th><th>Late</th></tr></thead><tbody id="regions"></tbody></table></section>
+    <section class="panel"><div class="panel-head"><div><h2>Product performance</h2><p>Order value by product in the selected scope.</p></div><span class="badge">Order value</span></div><div id="products"></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Order journey</h2><p>Average time from the previous event, in hours.</p></div><span class="badge">Process view</span></div><div id="stages"></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Performance insights</h2><p>Observations for the selected region.</p></div><span class="badge">Dynamic</span></div><ul class="insights" id="insights"></ul></section>
+    <section class="panel wide"><div class="panel-head"><div><h2>Delayed orders to investigate</h2><p>Up to 10 most recently delivered late orders in the selected scope. Select an order ID to view its journey.</p></div><span class="badge">Order details</span></div><div class="scroll-table"><table><thead><tr><th>Order</th><th>Retailer</th><th>Region</th><th>Product</th><th>Order value</th><th>Hours late</th></tr></thead><tbody id="late-orders"></tbody></table></div><div class="events" id="order-detail" hidden></div><div class="quality" id="quality">Checking data quality…</div></section>
+  </div>
+  <div class="footer"><p><strong>Data note:</strong> Synthetic data for an independent portfolio project. All orders are completed; the 72-hour target is an assumed benchmark. Values are illustrative and do not represent AB InBev or its operations.</p><span>Retail Ops Intelligence</span></div>
+</main>
+<script>
+const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
+let requestNumber = 0;
+async function fetchData(region) {
+  const response = await fetch('/api/summary' + (region ? '?region=' + encodeURIComponent(region) : ''));
+  if (!response.ok) throw new Error('Unable to load the dashboard. Check that the Python server is running.');
+  return response.json();
+}
+async function load(){
+  const id=++requestNumber;
+  try {
+    const region=document.getElementById('region').value;
+    const ordersUrl='/api/orders?late=true&limit=10'+(region?'&region='+encodeURIComponent(region):'');
+    const [data, overall, ordersResponse, qualityResponse] = await Promise.all([fetchData(region), region ? fetchData('') : Promise.resolve(null), fetch(ordersUrl), fetch('/api/quality')]);
+    if(!ordersResponse.ok || !qualityResponse.ok) throw new Error('Unable to load order details or data checks.');
+    const lateOrders=await ordersResponse.json(), quality=await qualityResponse.json();
+    if(id!==requestNumber)return;
+    const base=overall || data, s=data.summary;
+    document.getElementById('error').textContent='';
+    document.getElementById('scope').textContent=region || 'All regions';
+    document.getElementById('orders').textContent=s.orders.toLocaleString('en-IN');
+    document.getElementById('revenue').textContent=money(s.revenue);
+    document.getElementById('late').textContent=s.late_pct+'%';
+    document.getElementById('time').textContent=s.avg_delivery_hours+' hrs';
+    document.getElementById('regions').innerHTML=data.regions.map(x=>`<tr><td>${x.region}</td><td>${x.orders}</td><td>${money(x.revenue)}</td><td>${x.late_pct}%</td></tr>`).join('');
+    const max=Math.max(...data.products.map(x=>x.revenue),1);
+    document.getElementById('products').innerHTML=data.products.map(x=>`<div class="barrow"><span>${x.product}</span><div class="bar"><div class="fill" style="width:${x.revenue/max*100}%"></div></div><span class="value">${(x.revenue/100000).toFixed(1)}L</span></div>`).join('');
+    document.getElementById('stages').innerHTML=data.stages.map(x=>`<div class="barrow"><span>To ${x.activity}</span><div class="bar"><div class="fill" style="width:${Math.min(x.avg_hours/60*100,100)}%"></div></div><span class="value">${x.avg_hours} hrs</span></div>`).join('');
+    document.getElementById('order-detail').hidden=true;
+    document.getElementById('late-orders').innerHTML=lateOrders.orders.length ? lateOrders.orders.map(x=>`<tr><td><button class="order-link" data-id="${x.order_id}">#${x.order_id}</button></td><td>${x.retailer_name}</td><td>${x.region}</td><td>${x.product}</td><td>${money(x.order_value)}</td><td>${x.hours_after_due} hrs</td></tr>`).join('') : '<tr><td colspan="6">No late orders in this selection.</td></tr>';
+    const issues=Object.values(quality.checks).reduce((sum,n)=>sum+n,0);
+    document.getElementById('quality').textContent=quality.all_checks_passed ? 'Data checks: no issues found across 7 defined checks.' : `Data checks: ${issues} issues detected across 7 defined checks.`;
+    const highest=base.regions.reduce((a,b)=>a.late_pct>=b.late_pct?a:b);
+    const difference=Math.round((s.late_pct-base.summary.late_pct)*10)/10;
+    let comparison;
+    if(region){comparison = difference === 0 ? `${region} matches the overall late-delivery rate of ${base.summary.late_pct}%.` : `${region} is ${Math.abs(difference).toFixed(1)} percentage points ${difference>0?'above':'below'} the overall late-delivery rate of ${base.summary.late_pct}%.`;}
+    else comparison=`${highest.region} has the highest late-delivery rate at ${highest.late_pct}%, compared with ${base.summary.late_pct}% overall.`;
+    const product=data.products[0], stage=data.stages[0];
+    const productShare=s.revenue ? (product.revenue/s.revenue*100).toFixed(1) : '0.0';
+    document.getElementById('insights').innerHTML=`<li><strong>Delivery reliability</strong>${comparison} <span class="action">Explore delayed orders by region.</span></li><li><strong>Leading product</strong>${product.product} contributes ${productShare}% of order value in this selection.</li><li><strong>Longest average stage</strong>The step ending in ${stage.activity.toLowerCase()} takes ${stage.avg_hours} hours on average. <span class="action">Review this stage for potential delays.</span></li>`;
+  }catch(e){if(id===requestNumber)document.getElementById('error').textContent=e.message;}
+}
+document.getElementById('region').addEventListener('change',load);
+document.getElementById('late-orders').addEventListener('click', async (event)=>{
+  const button=event.target.closest('button[data-id]'); if(!button)return;
+  const detail=document.getElementById('order-detail'); detail.hidden=false; detail.textContent='Loading order journey…';
+  try {
+    const response=await fetch('/api/orders/'+encodeURIComponent(button.dataset.id));
+    if(!response.ok)throw new Error('Order details are unavailable.');
+    const result=await response.json();
+    detail.innerHTML=`<strong>Order #${result.order.order_id} · ${result.order.retailer_name}</strong><br>`+result.events.map(e=>`${e.activity}: ${e.event_at}`).join(' &nbsp; → &nbsp; ');
+  } catch(error){detail.textContent=error.message;}
+});
+load();
+</script>
+</body>
+</html>
